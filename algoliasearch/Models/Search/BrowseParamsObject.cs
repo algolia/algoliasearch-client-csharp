@@ -527,6 +527,13 @@ public partial class BrowseParamsObject
   public bool? AllowReRankingOnPersonalization { get; set; }
 
   /// <summary>
+  /// Whether to disable NeuralSearch for this search.
+  /// </summary>
+  /// <value>Whether to disable NeuralSearch for this search.</value>
+  [JsonPropertyName("disableNeuralSearch")]
+  public bool? DisableNeuralSearch { get; set; }
+
+  /// <summary>
   /// Cursor to get the next page of the response.  The parameter must match the value returned in the response of a previous request. The last page of the response does not return a `cursor` attribute.
   /// </summary>
   /// <value>Cursor to get the next page of the response.  The parameter must match the value returned in the response of a previous request. The last page of the response does not return a `cursor` attribute. </value>
@@ -624,6 +631,7 @@ public partial class BrowseParamsObject
     sb.Append("  AllowReRankingOnPersonalization: ")
       .Append(AllowReRankingOnPersonalization)
       .Append("\n");
+    sb.Append("  DisableNeuralSearch: ").Append(DisableNeuralSearch).Append("\n");
     sb.Append("  Cursor: ").Append(Cursor).Append("\n");
     sb.Append("}\n");
     return sb.ToString();
@@ -920,6 +928,10 @@ public partial class BrowseParamsObject
         AllowReRankingOnPersonalization == input.AllowReRankingOnPersonalization
         || AllowReRankingOnPersonalization.Equals(input.AllowReRankingOnPersonalization)
       )
+      && (
+        DisableNeuralSearch == input.DisableNeuralSearch
+        || DisableNeuralSearch.Equals(input.DisableNeuralSearch)
+      )
       && (Cursor == input.Cursor || (Cursor != null && Cursor.Equals(input.Cursor)));
   }
 
@@ -1127,6 +1139,7 @@ public partial class BrowseParamsObject
         hashCode = (hashCode * 59) + ReRankingApplyFilter.GetHashCode();
       }
       hashCode = (hashCode * 59) + AllowReRankingOnPersonalization.GetHashCode();
+      hashCode = (hashCode * 59) + DisableNeuralSearch.GetHashCode();
       if (Cursor != null)
       {
         hashCode = (hashCode * 59) + Cursor.GetHashCode();

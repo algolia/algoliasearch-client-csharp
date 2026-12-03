@@ -554,6 +554,13 @@ public partial class SearchForFacets
   public bool? AllowReRankingOnPersonalization { get; set; }
 
   /// <summary>
+  /// Whether to disable NeuralSearch for this search.
+  /// </summary>
+  /// <value>Whether to disable NeuralSearch for this search.</value>
+  [JsonPropertyName("disableNeuralSearch")]
+  public bool? DisableNeuralSearch { get; set; }
+
+  /// <summary>
   /// Facet name.
   /// </summary>
   /// <value>Facet name.</value>
@@ -673,6 +680,7 @@ public partial class SearchForFacets
     sb.Append("  AllowReRankingOnPersonalization: ")
       .Append(AllowReRankingOnPersonalization)
       .Append("\n");
+    sb.Append("  DisableNeuralSearch: ").Append(DisableNeuralSearch).Append("\n");
     sb.Append("  Facet: ").Append(Facet).Append("\n");
     sb.Append("  IndexName: ").Append(IndexName).Append("\n");
     sb.Append("  FacetQuery: ").Append(FacetQuery).Append("\n");
@@ -974,6 +982,10 @@ public partial class SearchForFacets
         AllowReRankingOnPersonalization == input.AllowReRankingOnPersonalization
         || AllowReRankingOnPersonalization.Equals(input.AllowReRankingOnPersonalization)
       )
+      && (
+        DisableNeuralSearch == input.DisableNeuralSearch
+        || DisableNeuralSearch.Equals(input.DisableNeuralSearch)
+      )
       && (Facet == input.Facet || (Facet != null && Facet.Equals(input.Facet)))
       && (IndexName == input.IndexName || (IndexName != null && IndexName.Equals(input.IndexName)))
       && (
@@ -1192,6 +1204,7 @@ public partial class SearchForFacets
         hashCode = (hashCode * 59) + ReRankingApplyFilter.GetHashCode();
       }
       hashCode = (hashCode * 59) + AllowReRankingOnPersonalization.GetHashCode();
+      hashCode = (hashCode * 59) + DisableNeuralSearch.GetHashCode();
       if (Facet != null)
       {
         hashCode = (hashCode * 59) + Facet.GetHashCode();

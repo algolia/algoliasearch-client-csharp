@@ -527,6 +527,13 @@ public partial class SearchParamsObject
   public bool? AllowReRankingOnPersonalization { get; set; }
 
   /// <summary>
+  /// Whether to disable NeuralSearch for this search.
+  /// </summary>
+  /// <value>Whether to disable NeuralSearch for this search.</value>
+  [JsonPropertyName("disableNeuralSearch")]
+  public bool? DisableNeuralSearch { get; set; }
+
+  /// <summary>
   /// Returns the string presentation of the object
   /// </summary>
   /// <returns>String presentation of the object</returns>
@@ -617,6 +624,7 @@ public partial class SearchParamsObject
     sb.Append("  AllowReRankingOnPersonalization: ")
       .Append(AllowReRankingOnPersonalization)
       .Append("\n");
+    sb.Append("  DisableNeuralSearch: ").Append(DisableNeuralSearch).Append("\n");
     sb.Append("}\n");
     return sb.ToString();
   }
@@ -911,6 +919,10 @@ public partial class SearchParamsObject
       && (
         AllowReRankingOnPersonalization == input.AllowReRankingOnPersonalization
         || AllowReRankingOnPersonalization.Equals(input.AllowReRankingOnPersonalization)
+      )
+      && (
+        DisableNeuralSearch == input.DisableNeuralSearch
+        || DisableNeuralSearch.Equals(input.DisableNeuralSearch)
       );
   }
 
@@ -1118,6 +1130,7 @@ public partial class SearchParamsObject
         hashCode = (hashCode * 59) + ReRankingApplyFilter.GetHashCode();
       }
       hashCode = (hashCode * 59) + AllowReRankingOnPersonalization.GetHashCode();
+      hashCode = (hashCode * 59) + DisableNeuralSearch.GetHashCode();
       return hashCode;
     }
   }

@@ -550,6 +550,13 @@ public partial class SearchForHits
   public bool? AllowReRankingOnPersonalization { get; set; }
 
   /// <summary>
+  /// Whether to disable NeuralSearch for this search.
+  /// </summary>
+  /// <value>Whether to disable NeuralSearch for this search.</value>
+  [JsonPropertyName("disableNeuralSearch")]
+  public bool? DisableNeuralSearch { get; set; }
+
+  /// <summary>
   /// Index name (case-sensitive).
   /// </summary>
   /// <value>Index name (case-sensitive).</value>
@@ -654,6 +661,7 @@ public partial class SearchForHits
     sb.Append("  AllowReRankingOnPersonalization: ")
       .Append(AllowReRankingOnPersonalization)
       .Append("\n");
+    sb.Append("  DisableNeuralSearch: ").Append(DisableNeuralSearch).Append("\n");
     sb.Append("  IndexName: ").Append(IndexName).Append("\n");
     sb.Append("  Type: ").Append(Type).Append("\n");
     sb.Append("  Extensions: ").Append(Extensions).Append("\n");
@@ -953,6 +961,10 @@ public partial class SearchForHits
         AllowReRankingOnPersonalization == input.AllowReRankingOnPersonalization
         || AllowReRankingOnPersonalization.Equals(input.AllowReRankingOnPersonalization)
       )
+      && (
+        DisableNeuralSearch == input.DisableNeuralSearch
+        || DisableNeuralSearch.Equals(input.DisableNeuralSearch)
+      )
       && (IndexName == input.IndexName || (IndexName != null && IndexName.Equals(input.IndexName)))
       && (Type == input.Type || Type.Equals(input.Type))
       && (
@@ -1169,6 +1181,7 @@ public partial class SearchForHits
         hashCode = (hashCode * 59) + ReRankingApplyFilter.GetHashCode();
       }
       hashCode = (hashCode * 59) + AllowReRankingOnPersonalization.GetHashCode();
+      hashCode = (hashCode * 59) + DisableNeuralSearch.GetHashCode();
       if (IndexName != null)
       {
         hashCode = (hashCode * 59) + IndexName.GetHashCode();
