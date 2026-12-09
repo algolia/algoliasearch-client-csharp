@@ -70,6 +70,12 @@ public partial class Composition
   public Dictionary<string, string> SortingStrategy { get; set; }
 
   /// <summary>
+  /// Gets or Sets Metadata
+  /// </summary>
+  [JsonPropertyName("_metadata")]
+  public CompositionMetadata Metadata { get; set; }
+
+  /// <summary>
   /// Returns the string presentation of the object
   /// </summary>
   /// <returns>String presentation of the object</returns>
@@ -82,6 +88,7 @@ public partial class Composition
     sb.Append("  Description: ").Append(Description).Append("\n");
     sb.Append("  Behavior: ").Append(Behavior).Append("\n");
     sb.Append("  SortingStrategy: ").Append(SortingStrategy).Append("\n");
+    sb.Append("  Metadata: ").Append(Metadata).Append("\n");
     sb.Append("}\n");
     return sb.ToString();
   }
@@ -119,7 +126,8 @@ public partial class Composition
         || SortingStrategy != null
           && input.SortingStrategy != null
           && SortingStrategy.SequenceEqual(input.SortingStrategy)
-      );
+      )
+      && (Metadata == input.Metadata || (Metadata != null && Metadata.Equals(input.Metadata)));
   }
 
   /// <summary>
@@ -150,6 +158,10 @@ public partial class Composition
       if (SortingStrategy != null)
       {
         hashCode = (hashCode * 59) + SortingStrategy.GetHashCode();
+      }
+      if (Metadata != null)
+      {
+        hashCode = (hashCode * 59) + Metadata.GetHashCode();
       }
       return hashCode;
     }

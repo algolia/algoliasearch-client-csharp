@@ -49,6 +49,13 @@ public partial class CompositionRunSearchResponse
   public List<CompositionRunAppliedRules> AppliedRules { get; set; }
 
   /// <summary>
+  /// Number of inner queries from the composition run that contributed to billing. It is not the direct amount of search requests billed but is used to calculate that value.
+  /// </summary>
+  /// <value>Number of inner queries from the composition run that contributed to billing. It is not the direct amount of search requests billed but is used to calculate that value. </value>
+  [JsonPropertyName("nbInnerQueries")]
+  public int? NbInnerQueries { get; set; }
+
+  /// <summary>
   /// Gets or Sets additional properties
   /// </summary>
   [JsonExtensionData]
@@ -64,6 +71,7 @@ public partial class CompositionRunSearchResponse
     sb.Append("class CompositionRunSearchResponse {\n");
     sb.Append("  ObjectID: ").Append(ObjectID).Append("\n");
     sb.Append("  AppliedRules: ").Append(AppliedRules).Append("\n");
+    sb.Append("  NbInnerQueries: ").Append(NbInnerQueries).Append("\n");
     sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
     sb.Append("}\n");
     return sb.ToString();
@@ -97,6 +105,7 @@ public partial class CompositionRunSearchResponse
           && input.AppliedRules != null
           && AppliedRules.SequenceEqual(input.AppliedRules)
       )
+      && (NbInnerQueries == input.NbInnerQueries || NbInnerQueries.Equals(input.NbInnerQueries))
       && (
         AdditionalProperties.Count == input.AdditionalProperties.Count
         && !AdditionalProperties.Except(input.AdditionalProperties).Any()
@@ -120,6 +129,7 @@ public partial class CompositionRunSearchResponse
       {
         hashCode = (hashCode * 59) + AppliedRules.GetHashCode();
       }
+      hashCode = (hashCode * 59) + NbInnerQueries.GetHashCode();
       if (AdditionalProperties != null)
       {
         hashCode = (hashCode * 59) + AdditionalProperties.GetHashCode();
