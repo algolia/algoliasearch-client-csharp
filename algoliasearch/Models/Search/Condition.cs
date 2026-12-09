@@ -56,6 +56,13 @@ public partial class Condition
   public string Filters { get; set; }
 
   /// <summary>
+  /// Rule contexts that stop the condition from matching.  If the search's `ruleContexts` include one of these values, the condition doesn't match, even if `context` matches. Requires `context`.
+  /// </summary>
+  /// <value>Rule contexts that stop the condition from matching.  If the search's `ruleContexts` include one of these values, the condition doesn't match, even if `context` matches. Requires `context`. </value>
+  [JsonPropertyName("excludeContexts")]
+  public List<string> ExcludeContexts { get; set; }
+
+  /// <summary>
   /// Returns the string presentation of the object
   /// </summary>
   /// <returns>String presentation of the object</returns>
@@ -68,6 +75,7 @@ public partial class Condition
     sb.Append("  Alternatives: ").Append(Alternatives).Append("\n");
     sb.Append("  Context: ").Append(Context).Append("\n");
     sb.Append("  Filters: ").Append(Filters).Append("\n");
+    sb.Append("  ExcludeContexts: ").Append(ExcludeContexts).Append("\n");
     sb.Append("}\n");
     return sb.ToString();
   }
@@ -97,7 +105,13 @@ public partial class Condition
       && (Anchoring == input.Anchoring || Anchoring.Equals(input.Anchoring))
       && (Alternatives == input.Alternatives || Alternatives.Equals(input.Alternatives))
       && (Context == input.Context || (Context != null && Context.Equals(input.Context)))
-      && (Filters == input.Filters || (Filters != null && Filters.Equals(input.Filters)));
+      && (Filters == input.Filters || (Filters != null && Filters.Equals(input.Filters)))
+      && (
+        ExcludeContexts == input.ExcludeContexts
+        || ExcludeContexts != null
+          && input.ExcludeContexts != null
+          && ExcludeContexts.SequenceEqual(input.ExcludeContexts)
+      );
   }
 
   /// <summary>
@@ -122,6 +136,10 @@ public partial class Condition
       if (Filters != null)
       {
         hashCode = (hashCode * 59) + Filters.GetHashCode();
+      }
+      if (ExcludeContexts != null)
+      {
+        hashCode = (hashCode * 59) + ExcludeContexts.GetHashCode();
       }
       return hashCode;
     }
