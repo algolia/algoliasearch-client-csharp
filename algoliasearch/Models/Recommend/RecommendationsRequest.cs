@@ -33,6 +33,17 @@ public partial class RecommendationsRequest : AbstractSchema
 
   /// <summary>
   /// Initializes a new instance of the RecommendationsRequest class
+  /// with a RecommendedForYouQuery
+  /// </summary>
+  /// <param name="actualInstance">An instance of RecommendedForYouQuery.</param>
+  public RecommendationsRequest(RecommendedForYouQuery actualInstance)
+  {
+    ActualInstance = actualInstance
+      ?? throw new ArgumentException("Invalid instance found. Must not be null.");
+  }
+
+  /// <summary>
+  /// Initializes a new instance of the RecommendationsRequest class
   /// with a BoughtTogetherQuery
   /// </summary>
   /// <param name="actualInstance">An instance of BoughtTogetherQuery.</param>
@@ -91,6 +102,16 @@ public partial class RecommendationsRequest : AbstractSchema
   }
 
   /// <summary>
+  /// Get the actual instance of `RecommendedForYouQuery`. If the actual instance is not `RecommendedForYouQuery`,
+  /// the InvalidClassException will be thrown
+  /// </summary>
+  /// <returns>An instance of RecommendedForYouQuery</returns>
+  public RecommendedForYouQuery AsRecommendedForYouQuery()
+  {
+    return (RecommendedForYouQuery)ActualInstance;
+  }
+
+  /// <summary>
   /// Get the actual instance of `BoughtTogetherQuery`. If the actual instance is not `BoughtTogetherQuery`,
   /// the InvalidClassException will be thrown
   /// </summary>
@@ -137,6 +158,15 @@ public partial class RecommendationsRequest : AbstractSchema
   public bool IsTrendingFacetsQuery()
   {
     return ActualInstance.GetType() == typeof(TrendingFacetsQuery);
+  }
+
+  /// <summary>
+  /// Check if the actual instance is of `RecommendedForYouQuery` type.
+  /// </summary>
+  /// <returns>Whether or not the instance is the type</returns>
+  public bool IsRecommendedForYouQuery()
+  {
+    return ActualInstance.GetType() == typeof(RecommendedForYouQuery);
   }
 
   /// <summary>
@@ -271,6 +301,22 @@ public class RecommendationsRequestJsonConverter : JsonConverter<Recommendations
         // deserialization failed, try the next one
         System.Diagnostics.Debug.WriteLine(
           $"Failed to deserialize into TrendingFacetsQuery: {exception}"
+        );
+      }
+    }
+    if (root.ValueKind == JsonValueKind.Object && root.TryGetProperty("queryParameters", out _))
+    {
+      try
+      {
+        return new RecommendationsRequest(
+          jsonDocument.Deserialize<RecommendedForYouQuery>(JsonConfig.Options)
+        );
+      }
+      catch (Exception exception)
+      {
+        // deserialization failed, try the next one
+        System.Diagnostics.Debug.WriteLine(
+          $"Failed to deserialize into RecommendedForYouQuery: {exception}"
         );
       }
     }
