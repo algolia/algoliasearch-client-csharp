@@ -70,6 +70,12 @@ public partial class IndexSearchParameters
   public Dictionary<string, object> Custom { get; set; }
 
   /// <summary>
+  /// Gets or Sets Filters
+  /// </summary>
+  [JsonPropertyName("filters")]
+  public FiltersParam Filters { get; set; }
+
+  /// <summary>
   /// Returns the string presentation of the object
   /// </summary>
   /// <returns>String presentation of the object</returns>
@@ -85,6 +91,7 @@ public partial class IndexSearchParameters
     sb.Append("  Distinct: ").Append(Distinct).Append("\n");
     sb.Append("  Facets: ").Append(Facets).Append("\n");
     sb.Append("  Custom: ").Append(Custom).Append("\n");
+    sb.Append("  Filters: ").Append(Filters).Append("\n");
     sb.Append("}\n");
     return sb.ToString();
   }
@@ -129,7 +136,8 @@ public partial class IndexSearchParameters
       && (
         Custom == input.Custom
         || Custom != null && input.Custom != null && Custom.SequenceEqual(input.Custom)
-      );
+      )
+      && (Filters == input.Filters || (Filters != null && Filters.Equals(input.Filters)));
   }
 
   /// <summary>
@@ -172,6 +180,10 @@ public partial class IndexSearchParameters
       if (Custom != null)
       {
         hashCode = (hashCode * 59) + Custom.GetHashCode();
+      }
+      if (Filters != null)
+      {
+        hashCode = (hashCode * 59) + Filters.GetHashCode();
       }
       return hashCode;
     }

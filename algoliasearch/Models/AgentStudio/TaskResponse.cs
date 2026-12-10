@@ -38,6 +38,13 @@ public partial class TaskResponse
   public Dictionary<string, object> Output { get; set; }
 
   /// <summary>
+  /// Only for a decision task: the probability behind each output field. A number for a boolean field, and one number per option for a choice field.
+  /// </summary>
+  /// <value>Only for a decision task: the probability behind each output field. A number for a boolean field, and one number per option for a choice field.</value>
+  [JsonPropertyName("probabilities")]
+  public Dictionary<string, object> Probabilities { get; set; }
+
+  /// <summary>
   /// Returns the string presentation of the object
   /// </summary>
   /// <returns>String presentation of the object</returns>
@@ -46,6 +53,7 @@ public partial class TaskResponse
     StringBuilder sb = new StringBuilder();
     sb.Append("class TaskResponse {\n");
     sb.Append("  Output: ").Append(Output).Append("\n");
+    sb.Append("  Probabilities: ").Append(Probabilities).Append("\n");
     sb.Append("}\n");
     return sb.ToString();
   }
@@ -72,9 +80,15 @@ public partial class TaskResponse
     }
 
     return (
-      Output == input.Output
-      || Output != null && input.Output != null && Output.SequenceEqual(input.Output)
-    );
+        Output == input.Output
+        || Output != null && input.Output != null && Output.SequenceEqual(input.Output)
+      )
+      && (
+        Probabilities == input.Probabilities
+        || Probabilities != null
+          && input.Probabilities != null
+          && Probabilities.SequenceEqual(input.Probabilities)
+      );
   }
 
   /// <summary>
@@ -89,6 +103,10 @@ public partial class TaskResponse
       if (Output != null)
       {
         hashCode = (hashCode * 59) + Output.GetHashCode();
+      }
+      if (Probabilities != null)
+      {
+        hashCode = (hashCode * 59) + Probabilities.GetHashCode();
       }
       return hashCode;
     }

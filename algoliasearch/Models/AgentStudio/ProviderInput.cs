@@ -15,94 +15,97 @@ using Algolia.Search.Serializer;
 namespace Algolia.Search.Models.AgentStudio;
 
 /// <summary>
-/// ProviderInputNullable
+/// ProviderInput
 /// </summary>
-[JsonConverter(typeof(ProviderInputNullableJsonConverter))]
-public partial class ProviderInputNullable : AbstractSchema
+[JsonConverter(typeof(ProviderInputJsonConverter))]
+public partial class ProviderInput : AbstractSchema
 {
   /// <summary>
-  /// Initializes a new instance of the ProviderInputNullable class.
-  /// </summary>
-  public ProviderInputNullable() { }
-
-  /// <summary>
-  /// Initializes a new instance of the ProviderInputNullable class
+  /// Initializes a new instance of the ProviderInput class
   /// with a AzureOpenAIProviderInput
   /// </summary>
   /// <param name="actualInstance">An instance of AzureOpenAIProviderInput.</param>
-  public ProviderInputNullable(AzureOpenAIProviderInput actualInstance)
+  public ProviderInput(AzureOpenAIProviderInput actualInstance)
   {
-    ActualInstance = actualInstance;
+    ActualInstance = actualInstance
+      ?? throw new ArgumentException("Invalid instance found. Must not be null.");
   }
 
   /// <summary>
-  /// Initializes a new instance of the ProviderInputNullable class
+  /// Initializes a new instance of the ProviderInput class
   /// with a OpenAICompatibleProviderInput
   /// </summary>
   /// <param name="actualInstance">An instance of OpenAICompatibleProviderInput.</param>
-  public ProviderInputNullable(OpenAICompatibleProviderInput actualInstance)
+  public ProviderInput(OpenAICompatibleProviderInput actualInstance)
   {
-    ActualInstance = actualInstance;
+    ActualInstance = actualInstance
+      ?? throw new ArgumentException("Invalid instance found. Must not be null.");
   }
 
   /// <summary>
-  /// Initializes a new instance of the ProviderInputNullable class
+  /// Initializes a new instance of the ProviderInput class
   /// with a OpenAIProviderInput
   /// </summary>
   /// <param name="actualInstance">An instance of OpenAIProviderInput.</param>
-  public ProviderInputNullable(OpenAIProviderInput actualInstance)
+  public ProviderInput(OpenAIProviderInput actualInstance)
   {
-    ActualInstance = actualInstance;
+    ActualInstance = actualInstance
+      ?? throw new ArgumentException("Invalid instance found. Must not be null.");
   }
 
   /// <summary>
-  /// Initializes a new instance of the ProviderInputNullable class
+  /// Initializes a new instance of the ProviderInput class
   /// with a BaseProviderInput
   /// </summary>
   /// <param name="actualInstance">An instance of BaseProviderInput.</param>
-  public ProviderInputNullable(BaseProviderInput actualInstance)
+  public ProviderInput(BaseProviderInput actualInstance)
   {
-    ActualInstance = actualInstance;
+    ActualInstance = actualInstance
+      ?? throw new ArgumentException("Invalid instance found. Must not be null.");
   }
 
   /// <summary>
-  /// Initializes a new instance of the ProviderInputNullable class
+  /// Initializes a new instance of the ProviderInput class
   /// with a AnthropicProviderInput
   /// </summary>
   /// <param name="actualInstance">An instance of AnthropicProviderInput.</param>
-  public ProviderInputNullable(AnthropicProviderInput actualInstance)
+  public ProviderInput(AnthropicProviderInput actualInstance)
   {
-    ActualInstance = actualInstance;
+    ActualInstance = actualInstance
+      ?? throw new ArgumentException("Invalid instance found. Must not be null.");
   }
 
   /// <summary>
-  /// Initializes a new instance of the ProviderInputNullable class
+  /// Initializes a new instance of the ProviderInput class
   /// with a XAIProviderInput
   /// </summary>
   /// <param name="actualInstance">An instance of XAIProviderInput.</param>
-  public ProviderInputNullable(XAIProviderInput actualInstance)
+  public ProviderInput(XAIProviderInput actualInstance)
   {
-    ActualInstance = actualInstance;
+    ActualInstance = actualInstance
+      ?? throw new ArgumentException("Invalid instance found. Must not be null.");
   }
 
   /// <summary>
-  /// Initializes a new instance of the ProviderInputNullable class
+  /// Initializes a new instance of the ProviderInput class
   /// with a MistralProviderInput
   /// </summary>
   /// <param name="actualInstance">An instance of MistralProviderInput.</param>
-  public ProviderInputNullable(MistralProviderInput actualInstance)
+  public ProviderInput(MistralProviderInput actualInstance)
   {
-    ActualInstance = actualInstance;
+    ActualInstance = actualInstance
+      ?? throw new ArgumentException("Invalid instance found. Must not be null.");
   }
 
   /// <summary>
-  /// Initializes a new instance of the ProviderInputNullable class
+  /// Initializes a new instance of the ProviderInput class
   /// with a VertexAIProviderInput
   /// </summary>
   /// <param name="actualInstance">An instance of VertexAIProviderInput.</param>
-  public ProviderInputNullable(VertexAIProviderInput actualInstance)
+  public ProviderInput(VertexAIProviderInput actualInstance)
   {
-    ActualInstance = actualInstance;
+    ActualInstance = actualInstance
+      ?? throw new ArgumentException("Invalid instance found. Must not be null.");
   }
 
   /// <summary>
@@ -269,7 +272,7 @@ public partial class ProviderInputNullable : AbstractSchema
   public override string ToString()
   {
     var sb = new StringBuilder();
-    sb.Append("class ProviderInputNullable {\n");
+    sb.Append("class ProviderInput {\n");
     sb.Append("  ActualInstance: ").Append(ActualInstance).Append("\n");
     sb.Append("}\n");
     return sb.ToString();
@@ -291,7 +294,7 @@ public partial class ProviderInputNullable : AbstractSchema
   /// <returns>Boolean</returns>
   public override bool Equals(object obj)
   {
-    if (obj is not ProviderInputNullable input)
+    if (obj is not ProviderInput input)
     {
       return false;
     }
@@ -316,9 +319,9 @@ public partial class ProviderInputNullable : AbstractSchema
 }
 
 /// <summary>
-/// Custom JSON converter for ProviderInputNullable
+/// Custom JSON converter for ProviderInput
 /// </summary>
-public class ProviderInputNullableJsonConverter : JsonConverter<ProviderInputNullable>
+public class ProviderInputJsonConverter : JsonConverter<ProviderInput>
 {
   /// <summary>
   /// Check if the object can be converted
@@ -327,7 +330,7 @@ public class ProviderInputNullableJsonConverter : JsonConverter<ProviderInputNul
   /// <returns>True if the object can be converted</returns>
   public override bool CanConvert(Type objectType)
   {
-    return objectType == typeof(ProviderInputNullable);
+    return objectType == typeof(ProviderInput);
   }
 
   /// <summary>
@@ -337,7 +340,7 @@ public class ProviderInputNullableJsonConverter : JsonConverter<ProviderInputNul
   /// <param name="typeToConvert">Object type</param>
   /// <param name="options">Serializer options</param>
   /// <returns>The object converted from the JSON string</returns>
-  public override ProviderInputNullable Read(
+  public override ProviderInput Read(
     ref Utf8JsonReader reader,
     Type typeToConvert,
     JsonSerializerOptions options
@@ -353,7 +356,7 @@ public class ProviderInputNullableJsonConverter : JsonConverter<ProviderInputNul
     {
       try
       {
-        return new ProviderInputNullable(
+        return new ProviderInput(
           jsonDocument.Deserialize<AzureOpenAIProviderInput>(JsonConfig.Options)
         );
       }
@@ -373,7 +376,7 @@ public class ProviderInputNullableJsonConverter : JsonConverter<ProviderInputNul
     {
       try
       {
-        return new ProviderInputNullable(
+        return new ProviderInput(
           jsonDocument.Deserialize<OpenAICompatibleProviderInput>(JsonConfig.Options)
         );
       }
@@ -389,9 +392,7 @@ public class ProviderInputNullableJsonConverter : JsonConverter<ProviderInputNul
     {
       try
       {
-        return new ProviderInputNullable(
-          jsonDocument.Deserialize<OpenAIProviderInput>(JsonConfig.Options)
-        );
+        return new ProviderInput(jsonDocument.Deserialize<OpenAIProviderInput>(JsonConfig.Options));
       }
       catch (Exception exception)
       {
@@ -405,9 +406,7 @@ public class ProviderInputNullableJsonConverter : JsonConverter<ProviderInputNul
     {
       try
       {
-        return new ProviderInputNullable(
-          jsonDocument.Deserialize<BaseProviderInput>(JsonConfig.Options)
-        );
+        return new ProviderInput(jsonDocument.Deserialize<BaseProviderInput>(JsonConfig.Options));
       }
       catch (Exception exception)
       {
@@ -421,7 +420,7 @@ public class ProviderInputNullableJsonConverter : JsonConverter<ProviderInputNul
     {
       try
       {
-        return new ProviderInputNullable(
+        return new ProviderInput(
           jsonDocument.Deserialize<AnthropicProviderInput>(JsonConfig.Options)
         );
       }
@@ -437,9 +436,7 @@ public class ProviderInputNullableJsonConverter : JsonConverter<ProviderInputNul
     {
       try
       {
-        return new ProviderInputNullable(
-          jsonDocument.Deserialize<XAIProviderInput>(JsonConfig.Options)
-        );
+        return new ProviderInput(jsonDocument.Deserialize<XAIProviderInput>(JsonConfig.Options));
       }
       catch (Exception exception)
       {
@@ -453,7 +450,7 @@ public class ProviderInputNullableJsonConverter : JsonConverter<ProviderInputNul
     {
       try
       {
-        return new ProviderInputNullable(
+        return new ProviderInput(
           jsonDocument.Deserialize<MistralProviderInput>(JsonConfig.Options)
         );
       }
@@ -469,7 +466,7 @@ public class ProviderInputNullableJsonConverter : JsonConverter<ProviderInputNul
     {
       try
       {
-        return new ProviderInputNullable(
+        return new ProviderInput(
           jsonDocument.Deserialize<VertexAIProviderInput>(JsonConfig.Options)
         );
       }
@@ -490,11 +487,11 @@ public class ProviderInputNullableJsonConverter : JsonConverter<ProviderInputNul
   /// To write the JSON string
   /// </summary>
   /// <param name="writer">JSON writer</param>
-  /// <param name="value">ProviderInputNullable to be converted into a JSON string</param>
+  /// <param name="value">ProviderInput to be converted into a JSON string</param>
   /// <param name="options">JSON Serializer options</param>
   public override void Write(
     Utf8JsonWriter writer,
-    ProviderInputNullable value,
+    ProviderInput value,
     JsonSerializerOptions options
   )
   {
