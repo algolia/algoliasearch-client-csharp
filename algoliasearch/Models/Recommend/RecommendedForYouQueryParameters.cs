@@ -92,6 +92,27 @@ public partial class RecommendedForYouQueryParameters
   public List<string> AnalyticsTags { get; set; }
 
   /// <summary>
+  /// Whether to enable rules.
+  /// </summary>
+  /// <value>Whether to enable rules.</value>
+  [JsonPropertyName("enableRules")]
+  public bool? EnableRules { get; set; }
+
+  /// <summary>
+  /// Assigns a rule context to the search query. [Rule contexts](https://www.algolia.com/doc/guides/managing-results/rules/rules-overview/how-to/customize-search-results-by-platform/#assign-context) are strings that you can use to trigger matching rules.
+  /// </summary>
+  /// <value>Assigns a rule context to the search query. [Rule contexts](https://www.algolia.com/doc/guides/managing-results/rules/rules-overview/how-to/customize-search-results-by-platform/#assign-context) are strings that you can use to trigger matching rules. </value>
+  [JsonPropertyName("ruleContexts")]
+  public List<string> RuleContexts { get; set; }
+
+  /// <summary>
+  /// Whether the search response should include detailed ranking information.
+  /// </summary>
+  /// <value>Whether the search response should include detailed ranking information.</value>
+  [JsonPropertyName("getRankingInfo")]
+  public bool? GetRankingInfo { get; set; }
+
+  /// <summary>
   /// Returns the string presentation of the object
   /// </summary>
   /// <returns>String presentation of the object</returns>
@@ -108,6 +129,9 @@ public partial class RecommendedForYouQueryParameters
     sb.Append("  Analytics: ").Append(Analytics).Append("\n");
     sb.Append("  ClickAnalytics: ").Append(ClickAnalytics).Append("\n");
     sb.Append("  AnalyticsTags: ").Append(AnalyticsTags).Append("\n");
+    sb.Append("  EnableRules: ").Append(EnableRules).Append("\n");
+    sb.Append("  RuleContexts: ").Append(RuleContexts).Append("\n");
+    sb.Append("  GetRankingInfo: ").Append(GetRankingInfo).Append("\n");
     sb.Append("}\n");
     return sb.ToString();
   }
@@ -162,7 +186,15 @@ public partial class RecommendedForYouQueryParameters
         || AnalyticsTags != null
           && input.AnalyticsTags != null
           && AnalyticsTags.SequenceEqual(input.AnalyticsTags)
-      );
+      )
+      && (EnableRules == input.EnableRules || EnableRules.Equals(input.EnableRules))
+      && (
+        RuleContexts == input.RuleContexts
+        || RuleContexts != null
+          && input.RuleContexts != null
+          && RuleContexts.SequenceEqual(input.RuleContexts)
+      )
+      && (GetRankingInfo == input.GetRankingInfo || GetRankingInfo.Equals(input.GetRankingInfo));
   }
 
   /// <summary>
@@ -204,6 +236,12 @@ public partial class RecommendedForYouQueryParameters
       {
         hashCode = (hashCode * 59) + AnalyticsTags.GetHashCode();
       }
+      hashCode = (hashCode * 59) + EnableRules.GetHashCode();
+      if (RuleContexts != null)
+      {
+        hashCode = (hashCode * 59) + RuleContexts.GetHashCode();
+      }
+      hashCode = (hashCode * 59) + GetRankingInfo.GetHashCode();
       return hashCode;
     }
   }
