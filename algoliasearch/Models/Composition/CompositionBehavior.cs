@@ -15,7 +15,7 @@ using Algolia.Search.Serializer;
 namespace Algolia.Search.Models.Composition;
 
 /// <summary>
-/// An object containing either an `injection` or `multifeed` behavior schema, but not both.
+/// An object containing exactly one `injection`, `multifeed`, or `passthrough` behavior schema.
 /// </summary>
 [JsonConverter(typeof(CompositionBehaviorJsonConverter))]
 public partial class CompositionBehavior : AbstractSchema
@@ -37,6 +37,17 @@ public partial class CompositionBehavior : AbstractSchema
   /// </summary>
   /// <param name="actualInstance">An instance of CompositionMultifeedBehavior.</param>
   public CompositionBehavior(CompositionMultifeedBehavior actualInstance)
+  {
+    ActualInstance = actualInstance
+      ?? throw new ArgumentException("Invalid instance found. Must not be null.");
+  }
+
+  /// <summary>
+  /// Initializes a new instance of the CompositionBehavior class
+  /// with a CompositionPassthroughBehavior
+  /// </summary>
+  /// <param name="actualInstance">An instance of CompositionPassthroughBehavior.</param>
+  public CompositionBehavior(CompositionPassthroughBehavior actualInstance)
   {
     ActualInstance = actualInstance
       ?? throw new ArgumentException("Invalid instance found. Must not be null.");
@@ -68,6 +79,16 @@ public partial class CompositionBehavior : AbstractSchema
   }
 
   /// <summary>
+  /// Get the actual instance of `CompositionPassthroughBehavior`. If the actual instance is not `CompositionPassthroughBehavior`,
+  /// the InvalidClassException will be thrown
+  /// </summary>
+  /// <returns>An instance of CompositionPassthroughBehavior</returns>
+  public CompositionPassthroughBehavior AsCompositionPassthroughBehavior()
+  {
+    return (CompositionPassthroughBehavior)ActualInstance;
+  }
+
+  /// <summary>
   /// Check if the actual instance is of `CompositionInjectionBehavior` type.
   /// </summary>
   /// <returns>Whether or not the instance is the type</returns>
@@ -83,6 +104,15 @@ public partial class CompositionBehavior : AbstractSchema
   public bool IsCompositionMultifeedBehavior()
   {
     return ActualInstance.GetType() == typeof(CompositionMultifeedBehavior);
+  }
+
+  /// <summary>
+  /// Check if the actual instance is of `CompositionPassthroughBehavior` type.
+  /// </summary>
+  /// <returns>Whether or not the instance is the type</returns>
+  public bool IsCompositionPassthroughBehavior()
+  {
+    return ActualInstance.GetType() == typeof(CompositionPassthroughBehavior);
   }
 
   /// <summary>
@@ -197,6 +227,22 @@ public class CompositionBehaviorJsonConverter : JsonConverter<CompositionBehavio
         // deserialization failed, try the next one
         System.Diagnostics.Debug.WriteLine(
           $"Failed to deserialize into CompositionMultifeedBehavior: {exception}"
+        );
+      }
+    }
+    if (root.ValueKind == JsonValueKind.Object && root.TryGetProperty("passthrough", out _))
+    {
+      try
+      {
+        return new CompositionBehavior(
+          jsonDocument.Deserialize<CompositionPassthroughBehavior>(JsonConfig.Options)
+        );
+      }
+      catch (Exception exception)
+      {
+        // deserialization failed, try the next one
+        System.Diagnostics.Debug.WriteLine(
+          $"Failed to deserialize into CompositionPassthroughBehavior: {exception}"
         );
       }
     }

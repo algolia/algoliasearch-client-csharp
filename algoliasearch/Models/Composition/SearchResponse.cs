@@ -28,8 +28,8 @@ public partial class SearchResponse<T>
   /// <summary>
   /// Initializes a new instance of the SearchResponse class.
   /// </summary>
-  /// <param name="results">Search results. (required).</param>
-  public SearchResponse(List<SearchResultsItem<T>> results)
+  /// <param name="results">Search result sets or provider payloads, in feed order. (required).</param>
+  public SearchResponse(List<FeedResult<T>> results)
   {
     Results = results ?? throw new ArgumentNullException(nameof(results));
     AdditionalProperties = new Dictionary<string, object>();
@@ -42,11 +42,11 @@ public partial class SearchResponse<T>
   public CompositionsSearchResponse Compositions { get; set; }
 
   /// <summary>
-  /// Search results.
+  /// Search result sets or provider payloads, in feed order.
   /// </summary>
-  /// <value>Search results.</value>
+  /// <value>Search result sets or provider payloads, in feed order.</value>
   [JsonPropertyName("results")]
-  public List<SearchResultsItem<T>> Results { get; set; }
+  public List<FeedResult<T>> Results { get; set; }
 
   /// <summary>
   /// Non-critical errors encountered while processing the request that may have affected the returned results (for example, an external provider failure that fell back to another result set).
