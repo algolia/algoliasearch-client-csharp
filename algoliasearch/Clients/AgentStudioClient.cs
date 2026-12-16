@@ -1786,6 +1786,7 @@ public interface IAgentStudioClient
   /// <param name="startDate">Filter conversations created after this date (format: YYYY-MM-DD). (optional)</param>
   /// <param name="endDate">Filter conversations created before this date (format: YYYY-MM-DD). (optional)</param>
   /// <param name="ephemeral">Filter by ephemeral (not retained) conversations; omit to include both. (optional)</param>
+  /// <param name="xAlgoliaSecureUserToken">The X-Algolia-Secure-User-Token. (optional)</param>
   /// <param name="options">Add extra http header or query parameters to Algolia.</param>
   /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
   /// <exception cref="ArgumentException">Thrown when arguments are not correct</exception>
@@ -1797,6 +1798,7 @@ public interface IAgentStudioClient
     string startDate = default,
     string endDate = default,
     bool? ephemeral = default,
+    string xAlgoliaSecureUserToken = default,
     RequestOptions options = null,
     CancellationToken cancellationToken = default
   );
@@ -1811,6 +1813,7 @@ public interface IAgentStudioClient
   /// <param name="startDate">Filter conversations created after this date (format: YYYY-MM-DD). (optional)</param>
   /// <param name="endDate">Filter conversations created before this date (format: YYYY-MM-DD). (optional)</param>
   /// <param name="ephemeral">Filter by ephemeral (not retained) conversations; omit to include both. (optional)</param>
+  /// <param name="xAlgoliaSecureUserToken">The X-Algolia-Secure-User-Token. (optional)</param>
   /// <param name="options">Add extra http header or query parameters to Algolia.</param>
   /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
   /// <exception cref="ArgumentException">Thrown when arguments are not correct</exception>
@@ -1822,6 +1825,7 @@ public interface IAgentStudioClient
     string startDate = default,
     string endDate = default,
     bool? ephemeral = default,
+    string xAlgoliaSecureUserToken = default,
     RequestOptions options = null,
     CancellationToken cancellationToken = default
   );
@@ -1836,6 +1840,7 @@ public interface IAgentStudioClient
   /// <param name="startDate">Filter conversations created after this date (format: YYYY-MM-DD). (optional)</param>
   /// <param name="endDate">Filter conversations created before this date (format: YYYY-MM-DD). (optional)</param>
   /// <param name="ephemeral">Filter by ephemeral (not retained) conversations; omit to include both. (optional)</param>
+  /// <param name="xAlgoliaSecureUserToken">The X-Algolia-Secure-User-Token. (optional)</param>
   /// <param name="options">Add extra http header or query parameters to Algolia.</param>
   /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
   /// <exception cref="ArgumentException">Thrown when arguments are not correct</exception>
@@ -1847,6 +1852,7 @@ public interface IAgentStudioClient
     string startDate = default,
     string endDate = default,
     bool? ephemeral = default,
+    string xAlgoliaSecureUserToken = default,
     RequestOptions options = null,
     CancellationToken cancellationToken = default
   );
@@ -1861,6 +1867,7 @@ public interface IAgentStudioClient
   /// <param name="startDate">Filter conversations created after this date (format: YYYY-MM-DD). (optional)</param>
   /// <param name="endDate">Filter conversations created before this date (format: YYYY-MM-DD). (optional)</param>
   /// <param name="ephemeral">Filter by ephemeral (not retained) conversations; omit to include both. (optional)</param>
+  /// <param name="xAlgoliaSecureUserToken">The X-Algolia-Secure-User-Token. (optional)</param>
   /// <param name="options">Add extra http header or query parameters to Algolia.</param>
   /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
   /// <exception cref="ArgumentException">Thrown when arguments are not correct</exception>
@@ -1872,6 +1879,7 @@ public interface IAgentStudioClient
     string startDate = default,
     string endDate = default,
     bool? ephemeral = default,
+    string xAlgoliaSecureUserToken = default,
     RequestOptions options = null,
     CancellationToken cancellationToken = default
   );
@@ -5898,6 +5906,7 @@ public partial class AgentStudioClient : IAgentStudioClient, IDisposable
     string startDate = default,
     string endDate = default,
     bool? ephemeral = default,
+    string xAlgoliaSecureUserToken = default,
     RequestOptions options = null,
     CancellationToken cancellationToken = default
   )
@@ -5918,6 +5927,13 @@ public partial class AgentStudioClient : IAgentStudioClient, IDisposable
     requestOptions.AddQueryParameter("startDate", startDate);
     requestOptions.AddQueryParameter("endDate", endDate);
     requestOptions.AddQueryParameter("ephemeral", ephemeral);
+    if (xAlgoliaSecureUserToken != null)
+    {
+      requestOptions.HeaderParameters.Add(
+        "X-Algolia-Secure-User-Token".ToLowerInvariant(),
+        QueryStringHelper.ParameterToString(xAlgoliaSecureUserToken)
+      ); // header parameter
+    }
     return await _transport
       .ExecuteRequestAsync<List<ConversationFullResponse>>(
         new HttpMethod("GET"),
@@ -5934,11 +5950,20 @@ public partial class AgentStudioClient : IAgentStudioClient, IDisposable
     string startDate = default,
     string endDate = default,
     bool? ephemeral = default,
+    string xAlgoliaSecureUserToken = default,
     RequestOptions options = null,
     CancellationToken cancellationToken = default
   ) =>
     AsyncHelper.RunSync(() =>
-      ExportConversationsAsync(agentId, startDate, endDate, ephemeral, options, cancellationToken)
+      ExportConversationsAsync(
+        agentId,
+        startDate,
+        endDate,
+        ephemeral,
+        xAlgoliaSecureUserToken,
+        options,
+        cancellationToken
+      )
     );
 
   /// <inheritdoc />
@@ -5947,6 +5972,7 @@ public partial class AgentStudioClient : IAgentStudioClient, IDisposable
     string startDate = default,
     string endDate = default,
     bool? ephemeral = default,
+    string xAlgoliaSecureUserToken = default,
     RequestOptions options = null,
     CancellationToken cancellationToken = default
   )
@@ -5967,6 +5993,13 @@ public partial class AgentStudioClient : IAgentStudioClient, IDisposable
     requestOptions.AddQueryParameter("startDate", startDate);
     requestOptions.AddQueryParameter("endDate", endDate);
     requestOptions.AddQueryParameter("ephemeral", ephemeral);
+    if (xAlgoliaSecureUserToken != null)
+    {
+      requestOptions.HeaderParameters.Add(
+        "X-Algolia-Secure-User-Token".ToLowerInvariant(),
+        QueryStringHelper.ParameterToString(xAlgoliaSecureUserToken)
+      ); // header parameter
+    }
     return await _transport
       .ExecuteRequestAsync<AlgoliaHttpResponse>(
         new HttpMethod("GET"),
@@ -5983,6 +6016,7 @@ public partial class AgentStudioClient : IAgentStudioClient, IDisposable
     string startDate = default,
     string endDate = default,
     bool? ephemeral = default,
+    string xAlgoliaSecureUserToken = default,
     RequestOptions options = null,
     CancellationToken cancellationToken = default
   ) =>
@@ -5992,6 +6026,7 @@ public partial class AgentStudioClient : IAgentStudioClient, IDisposable
         startDate,
         endDate,
         ephemeral,
+        xAlgoliaSecureUserToken,
         options,
         cancellationToken
       )
